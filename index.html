@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8e9ce">
+  <meta name="description" content="Strong Bailey takes on the boss who keeps repeating himself. Press Space to dance and beat his repeat count.">
+  <title>Huss Huss Huss! · Strong Bailey</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+  <script src="stack.js" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <img src="art/strong-bailey-logo.webp" alt="Strong Bailey" width="280" height="160">
+    <span>THE OFFICE BOSS BATTLE</span>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Huss games">
+    <button id="battle-tab" role="tab" aria-selected="true" aria-controls="battle-panel" type="button">Boss Battle</button>
+    <button id="stack-tab" role="tab" aria-selected="false" aria-controls="stack-panel" type="button" tabindex="-1">Huss Counter</button>
+  </nav>
+  <div class="layout" id="battle-panel" role="tabpanel" aria-labelledby="battle-tab">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">HUSS<br> HUSS<br> <em>HUSS!</em></h1>
+      <p>Bailey asks for next steps. The boss suggests another discussion.</p>
+      <p>Wait for your turn, then tap <strong>HUSS!</strong> or press <kbd>Space</kbd> or <kbd>H</kbd> for every hand move. Beat his repeat count to win.</p>
+      <div class="tagline">以魔法對付魔法 <span>Fight magic with magic.</span></div>
+    </section>
+
+    <section class="game" aria-label="Huss challenge">
+      <div class="scores">
+        <div><span>BOSS REPEATS</span><strong id="boss-score">0</strong></div>
+        <div><span>BAILEY HUSSES</span><strong id="score">0</strong></div>
+        <div><span>TIME LEFT</span><strong id="timer">10.0<span class="unit"> s</span></strong></div>
+      </div>
+      <div class="stage" id="stage" data-phase="idle">
+        <div class="window" aria-hidden="true"></div>
+        <div class="desk" aria-hidden="true"></div>
+        <div class="speech" id="speech" data-speaker="boss" aria-live="polite">“Let’s discuss ...”</div>
+        <img class="boss" src="art/boss.webp" alt="The boss with his clipboard">
+        <div id="dancer" class="dancer" role="img" aria-label="Strong Bailey">
+          <img src="art/bailey-0.webp" data-pose="0" alt="">
+          <img src="art/bailey-1.webp" data-pose="1" alt="" hidden>
+          <img src="art/bailey-2.webp" data-pose="2" alt="" hidden>
+          <img src="art/bailey-3.webp" data-pose="3" alt="" hidden>
+        </div>
+        <div id="burst" class="burst" aria-hidden="true" hidden>HUSS!</div>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="fill"></div></div>
+      <div class="controls">
+        <button id="start" type="button">Start challenge</button>
+        <button id="skip" type="button" hidden>Fast forward ⏩</button>
+        <button id="tap" type="button" disabled>HUSS! <kbd>Space</kbd></button>
+      </div>
+      <p class="status" id="message" role="status">Let the boss finish his thought first.</p>
+      <div class="best">PERSONAL BEST <strong id="best">0</strong></div>
+    </section>
+  </div>
+  <div class="layout stack-layout" id="stack-panel" role="tabpanel" aria-labelledby="stack-tab" hidden>
+    <section class="intro stack-intro">
+      <h2>HUSS<br> <em>ARCADE.</em></h2>
+      <p>Press <kbd>Space</kbd> or tap <strong>+1 HUSS</strong> to feed the slot. The pusher knocks pieces off the ledge and into the payout chute.</p>
+    </section>
+    <section class="game stack-game" aria-label="Huss coin pusher">
+      <div class="stack-top">
+        <div><span>HUSS COUNT</span><output id="stack-count" aria-label="Huss count">0</output></div>
+        <div><span>PAID OUT</span><output id="payout-count" aria-label="Pieces paid out">0</output></div>
+      </div>
+      <div class="arcade-frame">
+        <div class="stack-stage" id="stack-stage" aria-hidden="true">
+          <div class="arcade-bed"></div>
+          <div class="pusher" id="pusher"></div>
+          <div class="arcade-ledge"></div>
+          <div class="arcade-trough"></div>
+          <div class="huss-pile" id="huss-pile"></div>
+          <div class="arcade-slot"><span>INSERT HUSS</span><i></i></div>
+          <div class="arcade-payout">PAYOUT</div>
+        </div>
+      </div>
+      <div class="controls stack-controls">
+        <button id="stack-add" type="button">+1 HUSS <kbd>Space</kbd></button>
+        <button id="stack-reset" type="button">Reset machine</button>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
