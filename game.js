@@ -8,13 +8,16 @@ const meetingIntro = [
   { speaker: "bailey", text: "“So… we don’t have any action items?”", duration: 1550 },
   { speaker: "stare", text: "Bailey stares at him peacefully.", duration: 1450 },
   { speaker: "boss", text: "“Thx. Let’s discuss further.”", duration: 1500 },
-  { speaker: "boss", text: "“I’m not sure what he’s talking about.”", duration: 1500 },
-  { speaker: "boss", text: "“I’ll get back to you.”", duration: 1250 },
+  { speaker: "boss", text: "“I’m not sure what A was talking about.”", duration: 1500 },
+  { speaker: "boss", text: "“What do you think?”", duration: 1350 },
+  { speaker: "boss", text: "“But I think it's better to have a meeting with A”", duration: 2200 },
+  { speaker: "boss", text: "“We shall have a meeting to catch up with A.”", duration: 2000 },
   { speaker: "boss", text: "“Let’s have another meeting…”", duration: 1500 }
 ];
 const bossLoop = [
   "“Let’s discuss…”",
   "“Let’s investigate.”",
+  "“I'm not really sure…”",
   "“Let’s discuss further.”",
   "“Maybe let’s investigate first.”"
 ];
